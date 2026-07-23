@@ -41,3 +41,11 @@ example
 # generated native folders
 /ios
 /android
+
+# local Expo module native build artifacts
+modules/*/android/build/
+modules/*/android/.gradle/
+modules/*/android/.idea/
+modules/*/android/local.properties
+modules/*/ios/build/
+modules/*/ios/Pods/
