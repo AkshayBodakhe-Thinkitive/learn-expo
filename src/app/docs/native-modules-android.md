@@ -72,14 +72,14 @@ class MyModule : Module() {
 
 Key building blocks:
 
-| Component | Purpose |
-|---|---|
-| `Name("...")` | The name JS uses to look up the module |
-| `Constants(...)` | Static values readable from JS |
-| `Function("name") { ... }` | Synchronous native function |
-| `AsyncFunction("name") { ... }` | Native function that returns a Promise in JS |
-| `Events("eventName")` + `sendEvent(...)` | Native → JS event emitter |
-| `appContext.reactContext` | Access to the Android `Context` for native APIs |
+| Component                                | Purpose                                         |
+| ---------------------------------------- | ----------------------------------------------- |
+| `Name("...")`                            | The name JS uses to look up the module          |
+| `Constants(...)`                         | Static values readable from JS                  |
+| `Function("name") { ... }`               | Synchronous native function                     |
+| `AsyncFunction("name") { ... }`          | Native function that returns a Promise in JS    |
+| `Events("eventName")` + `sendEvent(...)` | Native → JS event emitter                       |
+| `appContext.reactContext`                | Access to the Android `Context` for native APIs |
 
 ## 4. Expose it via TypeScript
 
@@ -168,12 +168,14 @@ Mirrors the same API using `navigator.onLine` and the browser's `online`/`offlin
 ```tsx
 import ExpoSettingsModule from "../../modules/expo-settings/src/ExpoSettingsModule";
 
-const [isConnected, setIsConnected] = useState(() => ExpoSettingsModule.isConnected());
+const [isConnected, setIsConnected] = useState(() =>
+  ExpoSettingsModule.isConnected(),
+);
 
 useEffect(() => {
   const subscription = ExpoSettingsModule.addListener(
     "onConnectivityChanged",
-    (event) => setIsConnected(event.isConnected)
+    (event) => setIsConnected(event.isConnected),
   );
   return () => subscription.remove();
 }, []);
